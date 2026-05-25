@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --background: #0a2540;
+  --foreground: #f6f8fb;
+  --panel: rgba(255, 255, 255, .05);
+  --line: rgba(255, 255, 255, .1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 14% -8%, rgba(99, 91, 255, .12), transparent 24rem),
+    radial-gradient(circle at 88% 8%, rgba(0, 212, 255, .08), transparent 18rem),
+    linear-gradient(180deg, #0a2540 0%, #111a2f 30%, #070b14 72%, #06080f 100%);
+  color: var(--foreground);
+  text-rendering: geometricPrecision;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+a {
+  text-underline-offset: 4px;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(0, 212, 255, .95);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(99, 91, 255, .42);
+}
+
+.scrollbar-soft {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, .34) transparent;
+}
+
+.runtime-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.surface-elevated {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .028)),
+    #0b1324;
+  border: 1px solid rgba(255, 255, 255, .085);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, .3);
+}
+
+.surface-operational {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .02)), #0a1120;
+  border: 1px solid rgba(255, 255, 255, .08);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .24);
+}
+
+.premium-link {
+  position: relative;
+}
+
+.premium-link::after {
+  background: linear-gradient(90deg, #7A73FF, #00D4FF);
+  border-radius: 999px;
+  bottom: .25rem;
+  content: "";
+  height: 1px;
+  left: .5rem;
+  opacity: 0;
+  position: absolute;
+  right: .5rem;
+  transform: scaleX(.6);
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.premium-link:hover::after,
+.premium-link:focus-visible::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
